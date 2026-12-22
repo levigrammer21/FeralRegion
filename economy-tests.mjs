@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {newState,addTrainer,revenue,journal} from './simulation.js';
+import {makeBuilding,door,invalidate} from './world.js';
+import {ensureCrafting,craftingDecision,craftingArrive,craftingService,forageYield} from './crafting.js';
+import {ensureEconomy,economyTick,marketSnapshot,setMarketPolicy,setWorkshopSpecialty,planTrade,executeTrade,validateEconomy} from './economy.js';
+import {economyPanel} from './economy-ui.js';
+import {serialize,validateState} from './save.js';
+let s=newState(),lab=makeBuilding('lab',3,3),b=makeBuilding('shop',10,3);s.buildings=[lab,b];s.plots=[0,1,2,3,4,5];invalidate(s);
+const buyer=addTrainer(s,{name:'Buyer'}),seller=addTrainer(s,{name:'Seller'});ensureCrafting(s);Object.assign(buyer,door(b),{state:'idle',money:100,orbs:0});Object.assign(seller,door(b),{state:'idle',money:100,orbs:20});buyer.craft.materials={fiber:0,shell:0,essence:0,herb:0,gel:0,core:0};seller.craft.materials.fiber=50;
+const h={revenue,journal,goBuilding(s,t,b,state){Object.assign(t,door(b));craftingArrive(s,t,b,state);}};
+setMarketPolicy(s,{enabled:true,tax:20});economyTick(s);assert(marketSnapshot(s).supply.orbs>0);
+let coins=buyer.money+seller.money+s.cash,goods=buyer.orbs+seller.orbs;
+assert(craftingDecision(s,buyer,h));assert(buyer.craft.trade);craftingService(s,buyer,h);assert(buyer.orbs>0);assert.equal(buyer.orbs+seller.orbs,goods);assert.equal(buyer.money+seller.money+s.cash,coins);assert.equal(s.market.trades,1);assert(s.market.taxCollected>0);assert(seller.orbs>=4);console.log('PASS autonomous market trades conserve goods and gold including regional tax');
+buyer.marketNext=0;buyer.money=100;buyer.orbs=0;seller.orbs=20;assert(planTrade(s,buyer,[{key:'orbs',need:3}],h));seller.state='battle';let before=buyer.orbs;executeTrade(s,buyer,h);assert.equal(buyer.orbs,before);seller.state='idle';console.log('PASS stale or unavailable seller cancels without loss');
+setMarketPolicy(s,{enabled:false,tax:0});buyer.marketNext=0;assert(!planTrade(s,buyer,[{key:'orbs',need:3}],h));console.log('PASS player policy controls autonomous trading');
+setWorkshopSpecialty(s,b.id,'orbs');buyer.craft.materials.fiber=2;buyer.craft.materials.shell=1;buyer.craft.materials.essence=1;buyer.craft.queue={recipe:'orbs',building:b.id};buyer.state='craft';buyer.service=b.id;let old=buyer.orbs;craftingService(s,buyer,h);assert.equal(buyer.orbs-old,4);console.log('PASS specialized workshop yields extra crafted good');
+s.areas.push({id:'marsh',name:'Marsh',biome:'wetland',cells:[3000],min:1,max:5,requiredBadges:0,species:[],open:true});buyer.craft.forageArea='marsh';let gel=buyer.craft.materials.gel;forageYield(s,buyer);assert(buyer.craft.materials.gel>gel);console.log('PASS biome-specific material yield');
+assert(economyPanel(s).includes('Regional exchange'));validateEconomy(s);let copy=validateState(serialize(s));assert.equal(copy.market.trades,1);assert.equal(copy.buildings.find(v=>v.id===b.id).marketSpecialty,'orbs');console.log('PASS market ledger and workshop specialization persist');

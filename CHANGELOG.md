@@ -1,3 +1,12 @@
+# 4.0.0 — The Living Region
+
+- Replaced roster-index stat formulas with hand-balanced families, growth, combat roles, passives, species signatures and smarter battle selection.
+- Added persistent population and migration simulation, protected explicit encounter rosters, conservation and timed sightings/outbreaks.
+- Added persistent trainer partners, personal progress, bounded friendships, rivalries and social choices.
+- Added inventory-conserving regional trades, dynamic prices, regional tax, commissions, workshop specialization and biome-specific resources. Avoid repeated path searches when foraging.
+- Added placeable Ranger Lodge, Ancient ruin and Crystal cave, three-person autonomous expeditions, multi-chamber real combat, injury and retreat, supplies, rare relics and rewards.
+- Updated terrain, sprites, buildings, battle effects, audience and mobile-aware menus, and refreshed all cached modules.
+
 # 3.0.0 — The Crafting Update
 
 - Supply shops become community workshops; paid retail supply purchases and wholesale restocking are retired.

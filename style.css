@@ -26,3 +26,55 @@
 .toolShelf{display:flex;align-items:stretch;gap:6px;min-width:0}.toolShelf .toolList{flex:1;min-width:0;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9ba68b #e8e8d9;padding-bottom:7px}.toolShelf .toolList button{touch-action:pan-x;user-select:none;-webkit-user-select:none}.paletteArrow{flex:0 0 32px;min-width:32px;padding:0;font-size:26px;min-height:52px;background:#e6e9dc;touch-action:manipulation}.toolList::-webkit-scrollbar{height:6px}.toolList::-webkit-scrollbar-thumb{background:#9ba68b;border-radius:6px}.toolList::-webkit-scrollbar-track{background:#e8e8d9}@media(max-width:700px){.paletteArrow{flex-basis:28px;min-width:28px}.toolShelf{gap:4px}}
 
 #problemsButton{font-size:14px;color:#924735}#problemsButton.active{background:#f2d69c}.exhibitGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exhibitGrid .card{display:flex;align-items:center;flex-direction:column;text-align:center;gap:5px}.exhibitGrid small,.listButton>.sub{display:block}.exhibitGrid button{min-height:36px;padding:5px 12px}
+
+/* Feral Regions 4 — hand-painted field journal / premium expedition instruments. */
+:root{--ink:#203b3d;--paper:#fbf6e8;--line:#d6d5c0;--gold:#bd9651;--green:#386b58;--muted:#687f75;--shadow:0 7px 22px #0c24264a;--deep:#183b3b;--cream:#fff2ca;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:#203f3d}
+#top{background:linear-gradient(108deg,#163635,#2b504a 60%,#1c3d40);border:1px solid #ad9c67;box-shadow:0 4px 0 #102f31bb,0 10px 26px #10282a40}
+#top .brand,#top .stats button,#accountButton{color:#fff3d4}
+#top .brand-mark{color:#f5d68d;background:#194944;border:1px solid #c4b479;box-shadow:inset 0 0 0 2px #0e3435,0 0 10px #e5d18a20}
+#top .brand b{color:#f3d99a;font-weight:760}
+#top .brand small,#top .stats small{color:#bcd2c5}
+#top .stats button{border-color:#c2cbb136}
+#top .stats strong{font-weight:700;letter-spacing:-.055em}
+#top #deviceSaveStatus{background:#bed4bd22;color:#d5e5c8}
+#top #deviceSaveStatus.saveFailed{background:#803b36;color:#fff}
+#accountButton{background:#ffffff10;border:1px solid #d9c99755}
+#dock{background:linear-gradient(180deg,#fbf5e5,#e9e5cc);border-color:#ffffe5;box-shadow:0 4px 0 #29443a90,0 10px 22px #133b3750}
+#dock>button{border-radius:10px;color:#405b51;transition:background .14s,color .14s}
+#dock>button.active{background:linear-gradient(150deg,#386b58,#23493f);color:#fff4d0;box-shadow:inset 0 0 0 1px #f6d7a34d,0 3px 7px #324e4b45}
+#dock>button.active>span{color:#f3d395}
+#camera{border:1px solid #efe1ba;box-shadow:var(--shadow)}
+#camera button{background:#f4eddb;color:#305a50}
+#watchTag,#worldChat,#watchlist{border:1px solid #c1cb9f4d;background:#193f3eee;box-shadow:var(--shadow)}
+#watchTag{letter-spacing:.12em;color:#f6e7be}
+.live-dot{box-shadow:0 0 8px #cbeaa2;animation:fieldPulse 2.4s ease-in-out infinite}
+@keyframes fieldPulse{50%{opacity:.55;box-shadow:0 0 3px #cbeaa2}}
+#panel{border:1px solid #ddc998;box-shadow:0 8px 24px #142e304d;background:linear-gradient(150deg,#fff9e9,#ede9d5)}
+.panelTop{background:linear-gradient(120deg,#20463f,#345e51);color:#fff5d6;border-bottom:2px solid #c2a263}
+.panelTop small{color:#d9d3aa!important;font-weight:700;letter-spacing:.14em}
+.panelTop h1{color:#fff5d6;font-family:Georgia,serif;font-weight:700}
+.panelTop .round{background:#ffffff18;color:#fdf3d2;border-color:#fff4d336}
+.card{background:linear-gradient(130deg,#fffaf0,#f2efdf);border:1px solid #d9d6be;box-shadow:0 2px 6px #34433a0e;border-radius:11px}
+.card h3,.card h2{color:#264b42}
+button{font-weight:650;border-color:#c9cbb4;color:#31564b}
+button.primary,.primary{background:linear-gradient(155deg,#467b61,#295348);color:#fff8e0;border-color:#2e604e;box-shadow:0 2px 0 #20483e}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#d8af56}
+.statGrid>div{background:#e5ead8;border:1px solid #d4dcc2;border-radius:9px}
+.portrait,.feralPickerGrid img{filter:drop-shadow(1px 2px 1px #203b3d45)}
+.feralPickerGrid button{background:#e8edda;border-radius:9px}
+.feralPickerGrid button.picked{border-color:#45745a;background:#d4e8cb}
+#battleCanvas{border-radius:13px;border:1px solid #bfa86c;background:#234842;box-shadow:0 4px 13px #243f3f40}
+.cupHero{background:linear-gradient(135deg,#203e45,#365c52);border:1px solid #c8b477;box-shadow:0 5px 12px #1635383a}
+.cupHero .statGrid>div{background:#ffffff10;border-color:#ffffff20}
+#authGate{background:radial-gradient(ellipse at 30% 15%,#446e57 0,transparent 36%),radial-gradient(ellipse at 85% 80%,#526b67 0,transparent 45%),linear-gradient(140deg,#173331,#142b36)}
+.authCard{border:1px solid #ddd1aa;box-shadow:0 8px 0 #102f3066,0 24px 70px #04191d80}
+#world{image-rendering:auto}
+@media(max-width:700px){#top{padding:5px 8px}.brand-mark{box-shadow:none}.stats strong{font-size:16px}#watchTag{font-size:8px;padding:8px 10px}#dock>button{touch-action:manipulation}#dock>button.active{box-shadow:inset 0 0 0 1px #cbd3b76e}#top #deviceSaveStatus{background:none;color:#b8d1bd}.panelTop h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}button{transition:none!important}}
+/* New region-management panels retain the same readable typography and progress language. */
+progress{width:100%;height:9px;border:0;border-radius:9px;overflow:hidden;background:#dbe0c9;accent-color:#588a62}
+progress::-webkit-progress-bar{background:#dbe0c9;border-radius:9px}progress::-webkit-progress-value{background:linear-gradient(90deg,#4f815c,#9bbd78);border-radius:9px}progress::-moz-progress-bar{background:#6b9964;border-radius:9px}
+.eco-panel{padding:10px 12px;background:#edf0df;border:1px solid #cdd8bc;border-radius:12px;margin:12px 0;overflow:hidden}
+.eco-panel h2,.eco-panel h3{color:#315a49}.eco-panel article.eco-event{background:linear-gradient(120deg,#ffefcf,#e4e9d1)!important;box-shadow:0 1px 5px #31453612}
+.eco-species>div{border-bottom-color:#c6d1b9!important}.eco-panel>article:not(.eco-event){border-bottom-color:#c6d1b9!important}.eco-panel progress{margin:7px 0}.eco-panel button{margin:3px 0}

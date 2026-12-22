@@ -47,6 +47,22 @@ case 'Lanternelk':r(12,24,21,10);r(28,13,6,16);r(31,11,13,8);for(let x of [12,19
 case 'Emberasp':r(5,35,30,8,C);r(2,28,6,11);r(9,27,16,5);r(19,29,6,9);r(30,22,6,15);p([[30,26],[20,17],[21,8],[27,4],[37,4],[44,9],[43,20],[35,28]],C);p([[24,10],[30,7],[39,9],[41,16],[35,21],[28,19]],A);r(28,11,12,11,'#ad5347');eye(34,13);r(27,36,5,5,A);flame(7,31,.5);r(39,21,6,2,D);break;
 default:drawExtra(c,f);
 }
-sprites.set(name,cv);return cv;}
+finishSprite(c,f);sprites.set(name,cv);return cv;}
+// A consistent pixel-art lighting pass, never substituting one creature silhouette for another.
+function finishSprite(c,f){
+ const image=c.getImageData(0,0,48,48),d=image.data,b=new Uint8ClampedArray(d);
+ const inside=(x,y)=>x>=0&&y>=0&&x<48&&y<48&&b[(y*48+x)*4+3]>100;
+ const ix=(x,y)=>(y*48+x)*4;
+ for(let y=0;y<48;y++)for(let x=0;x<48;x++){let i=ix(x,y);if(!inside(x,y)){
+    if(inside(x,y-1)||inside(x-1,y)||inside(x+1,y)||inside(x,y+1)){d[i]=25;d[i+1]=39;d[i+2]=43;d[i+3]=215;}continue;
+ }
+ let l=Math.max(b[i],b[i+1],b[i+2]);if(l<58)continue;
+ let light=(!inside(x,y-1)||!inside(x-1,y))?20:(!inside(x,y+1)||!inside(x+1,y))?-18:0;
+ // Subtle top-lit material texture, aligned to the original color blocks.
+ if(!light&&y>4&&x>4&&b[ix(x-1,y)]===b[i]&&b[ix(x,y-1)]===b[i])light=((x*11+y*7+f.index*13)%23===0)?12:0;
+ for(let n=0;n<3;n++)d[i+n]=Math.max(0,Math.min(255,b[i+n]+light+(y<19?4:0)));
+ }
+ c.putImageData(image,0,0);
+}
 export function portrait(name){let key=typeof name==='object'?name.species+(name.shiny?'|shiny':''):name;if(!portraits.has(key))portraits.set(key,creatureSprite(name).toDataURL());return portraits.get(key);}
 function shinySprite(name){let key=name+'|shiny';if(sprites.has(key))return sprites.get(key);let cv=document.createElement('canvas');cv.width=cv.height=48;let c=cv.getContext('2d');c.drawImage(creatureSprite(name),0,0);let pixels=c.getImageData(0,0,48,48);for(let i=0;i<pixels.data.length;i+=4){let d=pixels.data,r=d[i],g=d[i+1],b=d[i+2];if(d[i+3]&&Math.max(r,g,b)>80){d[i]=b;d[i+1]=Math.max(45,255-r);d[i+2]=Math.min(255,Math.round(g*.65+60));}}c.putImageData(pixels,0,0);c.fillStyle='#fff4a4';c.fillRect(3,1,2,8);c.fillRect(0,4,8,2);sprites.set(key,cv);return cv;}

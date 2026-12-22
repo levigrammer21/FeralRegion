@@ -1,3 +1,5 @@
+import {lifePartyBonus,lifeAreaBonus} from './trainer-life.js';
+import {ecologyAreaScore} from './ecology.js';
 import {SPECIES,MOVES,TYPES,effectiveness,clamp,defaultMoves} from './data.js';
 import {stats,random} from './battle.js';
 import {trainerPreference} from './collection.js';
@@ -55,7 +57,7 @@ export function noteChallenge(s,t,target,won){
 export function noteWildResult(s,t,areaId,won){if(!areaId)return;let ai=ensureAmbition(s,t),v=ai.setbacks.find(v=>v.areaId===areaId);if(!v){v={areaId,losses:0,lastAt:0};ai.setbacks.push(v);}v.losses=won?Math.max(0,v.losses-1):Math.min(5,v.losses+1);v.lastAt=s.time;ai.setbacks=ai.setbacks.slice(-12);if(!won)ai.areaUntil=0;}
 export function prepareParty(t,target){
  if(t.manualTeam||t.battleId||t.tournamentId)return false;
- let lead=leadLevel(t),before=t.team.map(f=>f.id).join('|'),chosen=[],types=new Set(),pool=[...t.team,...t.storage].filter(f=>f.id!==t.craft?.helperId).map(f=>({f,type:SPECIES[f.species].type,score:feralPower(f)*(.65+.35*Math.min(1,f.level/lead))*clamp(.65+matchup(f,target.team)*.35,.75,1.3)}));
+ let lead=leadLevel(t),before=t.team.map(f=>f.id).join('|'),chosen=[],types=new Set(),pool=[...t.team,...t.storage].filter(f=>f.id!==t.craft?.helperId).map(f=>({f,type:SPECIES[f.species].type,score:feralPower(f)*(.65+.35*Math.min(1,f.level/lead))*clamp(.65+matchup(f,target.team)*.35,.75,1.3)*lifePartyBonus(t,f,target)}));
  // Compute matchup scores once, then use six linear selections instead of repeated sorts.
  while(chosen.length<6&&pool.length){let best=0,bestScore=-Infinity;for(let i=0;i<pool.length;i++){let score=pool[i].score+(types.has(pool[i].type)?0:12);if(score>bestScore){best=i;bestScore=score;}}let entry=pool.splice(best,1)[0];chosen.push(entry.f);types.add(entry.type);}
  let changed=before!==chosen.map(f=>f.id).join('|');if(changed){t.team=chosen;t.storage=[...pool.map(v=>v.f),...t.storage.filter(f=>f.id===t.craft?.helperId)];}return changed;
@@ -64,7 +66,7 @@ export function trainingArea(s,t,target=ambitionTarget(s,t)){
  let ai=ensureAmbition(s,t),reachable=reachableAreaIds(s,t),lead=leadLevel(t),preference=trainerPreference(t),known=new Set([...t.team,...t.storage].map(f=>f.species)),counterNeeded=target.team.length&&t.team.every(f=>matchup(f,target.team)<1.15),goalLevel=Math.min(75,Math.max(lead+1,Math.min(lead+3,Math.max(1,...target.team.map(f=>f.level))))),available=habitatGroups(s).filter(g=>reachable.has(g.area.id)&&g.area.requiredBadges<=t.badges.length&&g.area.min<=lead+4&&candidates(s,g.area.biome,g.area).length);
  let scored=available.map(g=>{let a=g.area,list=candidates(s,a.biome,a),mid=(a.min+a.max)/2,over=Math.max(0,a.max-lead-6-Math.min(t.trait==='Patient'?3:6,Math.max(0,t.team.length-1))),under=Math.max(0,lead-a.max+2),memory=ai.setbacks.find(v=>v.areaId===a.id),danger=(memory?.losses||0)*(s.time-(memory?.lastAt||0)<240?12:3),missing=list.filter(f=>!known.has(f.name)).length,goodCounters=list.filter(f=>target.team.some(o=>effectiveness(f.type,SPECIES[o.species].type)>1)).length,marker=g.spots[Math.floor(g.spots.length/2)],travel=dist(t,marker),quest=t.quests?.medium,questBonus=quest?.code==='twoZones'&&quest.zones.includes(a.id)&&(quest.zoneWins[quest.zones.indexOf(a.id)]||0)<5?2:0;
  // Level/risk dominate; collection and quest bonuses are bounded secondary preferences.
- let score=40-Math.abs(mid-goalLevel)*3-under*4-over*2-danger-travel*.07+Math.min(4,missing)*(preference==='collect'?1.3:.25)+(counterNeeded?Math.min(3,goodCounters)*2:0)+questBonus+(t.trait==='Wanderer'&&!t.visitedAreas.includes(a.id)?2:0);
+ let score=40-Math.abs(mid-goalLevel)*3-under*4-over*2-danger-travel*.07+Math.min(4,missing)*(preference==='collect'?1.3:.25)+(counterNeeded?Math.min(3,goodCounters)*2:0)+questBonus+(t.trait==='Wanderer'&&!t.visitedAreas.includes(a.id)?2:0)+ecologyAreaScore(s,t,a)+lifeAreaBonus(s,t,a,target);
  return {group:g,score};}).sort((a,b)=>b.score-a.score);
  if(!scored.length)return null;let best=scored[0],old=scored.find(v=>v.group.area.id===ai.areaId);if(old&&s.time<ai.areaUntil&&old.score>=best.score-6)best=old;
  if(ai.areaId!==best.group.area.id||s.time>=ai.areaUntil){ai.areaId=best.group.area.id;ai.areaUntil=s.time+120;}let g=best.group,spot=g.spots[Math.floor(random(s)*g.spots.length)];for(let i=0;i<4;i++){let candidate=g.spots[Math.floor(random(s)*g.spots.length)];if(dist(t,candidate)<dist(t,spot))spot=candidate;}

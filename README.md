@@ -1,3 +1,9 @@
+# Feral Regions 4.0.0 — The Living Region
+
+Six connected systems: all 108 species have hand-balanced combat roles and unique signature moves, all 64 evolution links increase total base stats, and trainers plan their journeys through a changing habitat ecosystem, relationships, real market transactions and expedition parties. A redesigned field-journal interface, richer pixel art, animated map and battle presentation support the original sandbox.
+
+See [START_HERE.md](START_HERE.md) for new controls and [VALIDATION.md](VALIDATION.md) for verification. Existing Firebase configuration, save key, account access rules and region map are retained. Export a backup from Account before upgrading, and save/reload after the new version arrives.
+
 # Feral Regions 3.0.0
 
 The Crafting Update replaces item shops with trainer-made supplies. Start with [START_HERE.md](START_HERE.md) for installation, recipes, homes, helpers, foraging and regional projects. See [VALIDATION.md](VALIDATION.md) for tests and known testing limits.
